@@ -1,0 +1,23 @@
+# Node modules — never commit these
+node_modules/
+
+# Electron build output
+dist/
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local env / secrets (token is stored in OS credential store, not here)
+.env
+.env.local
+
+# Editor config
+.vscode/settings.json
+.idea/

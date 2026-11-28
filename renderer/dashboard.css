@@ -1,0 +1,741 @@
+/* ============================================================
+   RENDERER/DASHBOARD.CSS — Modern Dark Theme Styles
+   ============================================================ */
+
+:root {
+  --bg-app:        #0d1117;
+  --bg-card:       #161b22;
+  --bg-input:      #0b0f14;
+  --bg-hover:      #21262d;
+  --border:        #30363d;
+  --border-muted:  #21262d;
+  --text-main:     #f0f6fc;
+  --text-dim:      #8b949e;
+  --text-muted:    #6e7681;
+  --blue:          #58a6ff;
+  --blue-hover:    #79c0ff;
+  --green:         #3fb950;
+  --green-hover:   #56d364;
+  --red:           #f85149;
+  --purple:        #bc8cff;
+  --radius-sm:     6px;
+  --radius-md:     10px;
+  --radius-lg:     14px;
+}
+
+* {
+  margin:     0;
+  padding:    0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width:               490px;
+  height:              750px;
+  overflow:            hidden;
+  background:          var(--bg-app);
+  color:               var(--text-main);
+  font-family:         'Segoe UI', system-ui, -apple-system, sans-serif;
+  user-select:         none;
+  -webkit-user-select: none;
+}
+
+/* ── Custom Title Bar ──────────────────────────────────────── */
+.title-bar {
+  display:            flex;
+  align-items:        center;
+  justify-content:    space-between;
+  height:             40px;
+  padding:            0 14px;
+  background:         var(--bg-card);
+  border-bottom:      1px solid var(--border);
+  -webkit-app-region: drag;
+}
+
+.title-bar-left {
+  display:     flex;
+  align-items: center;
+  gap:         10px;
+}
+
+.title-icon {
+  color: var(--blue);
+}
+
+.title-text {
+  font-size:      13px;
+  font-weight:    600;
+  letter-spacing: 0.02em;
+  color:          var(--text-main);
+}
+
+.title-bar-right {
+  display:            flex;
+  align-items:        center;
+  gap:                6px;
+  -webkit-app-region: no-drag;
+}
+
+.title-btn {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           28px;
+  height:          26px;
+  background:      transparent;
+  border:          none;
+  border-radius:   var(--radius-sm);
+  color:           var(--text-dim);
+  cursor:          pointer;
+  transition:      background 0.15s, color 0.15s;
+}
+
+.title-btn:hover {
+  background: var(--bg-hover);
+  color:      var(--text-main);
+}
+
+.title-btn.close-btn:hover {
+  background: var(--red);
+  color:      #fff;
+}
+
+/* ── Content Container ─────────────────────────────────────── */
+.content {
+  height:         calc(750px - 40px);
+  overflow-y:     auto;
+  overflow-x:     hidden;
+  padding:        12px 14px 20px;
+  display:        flex;
+  flex-direction: column;
+  gap:            12px;
+}
+
+.content::-webkit-scrollbar {
+  width: 5px;
+}
+.content::-webkit-scrollbar-thumb {
+  background:    var(--border);
+  border-radius: 4px;
+}
+.content::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+
+/* ── Card Containers ───────────────────────────────────────── */
+.card {
+  background:    var(--bg-card);
+  border:        1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding:       12px 14px;
+  display:       flex;
+  flex-direction: column;
+  gap:           10px;
+  box-shadow:    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-size:      11px;
+  font-weight:    700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color:          var(--text-dim);
+}
+
+/* ── 1. Counter Card ───────────────────────────────────────── */
+.counter-card {
+  background:   linear-gradient(145deg, #161b22, #0e1217);
+  border-color: rgba(63, 185, 80, 0.4);
+  padding:      14px 16px;
+}
+
+.counter-header {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+}
+
+.counter-heading {
+  font-size:      11px;
+  font-weight:    700;
+  letter-spacing: 0.12em;
+  color:          var(--green);
+}
+
+.counter-body {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  padding:         4px 0;
+}
+
+.big-number {
+  font-size:      48px;
+  font-weight:    800;
+  color:          var(--green);
+  line-height:    1;
+  letter-spacing: -0.02em;
+}
+
+.big-number.loading {
+  font-size: 24px;
+  color:     var(--text-muted);
+  animation: pulse 1.2s infinite;
+}
+
+.counter-sub {
+  font-size:   11px;
+  color:       var(--text-dim);
+  text-align:  center;
+  font-family: monospace;
+}
+
+/* ── 2. GitHub Auth ────────────────────────────────────────── */
+.auth-panel {
+  display:        flex;
+  flex-direction: column;
+  gap:            8px;
+}
+
+.auth-desc {
+  font-size:   12px;
+  color:       var(--text-dim);
+  line-height: 1.5;
+}
+
+.input-group {
+  display: flex;
+  gap:     8px;
+}
+
+.auth-actions {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+}
+
+.auth-scopes-hint {
+  font-size: 11px;
+  color:     var(--text-muted);
+}
+.auth-scopes-hint code {
+  background:    var(--bg-input);
+  border:        1px solid var(--border);
+  padding:       1px 4px;
+  border-radius: 3px;
+  color:         var(--blue);
+}
+
+.user-row {
+  display:     flex;
+  align-items: center;
+  gap:         12px;
+}
+
+.avatar {
+  border-radius: 50%;
+  border:        1.5px solid var(--border);
+  background:    var(--bg-input);
+}
+
+.user-meta {
+  flex:           1;
+  display:        flex;
+  flex-direction: column;
+}
+
+.user-display-name {
+  font-size:   13px;
+  font-weight: 600;
+  color:       var(--text-main);
+}
+
+.user-username {
+  font-size:   11px;
+  color:       var(--text-dim);
+  font-family: monospace;
+}
+
+/* ── Form Inputs ───────────────────────────────────────────── */
+.form-group {
+  display: flex;
+  gap:     8px;
+}
+
+.input {
+  flex:          1;
+  padding:       8px 10px;
+  background:    var(--bg-input);
+  border:        1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color:         var(--text-main);
+  font-size:     12.5px;
+  font-family:   inherit;
+  outline:       none;
+  transition:    border-color 0.15s;
+}
+
+.input:focus {
+  border-color: var(--blue);
+  box-shadow:   0 0 0 2px rgba(88, 166, 255, 0.15);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.select {
+  cursor: pointer;
+}
+
+.select-sm {
+  padding:   4px 8px;
+  font-size: 11.5px;
+}
+
+/* ── Badges ────────────────────────────────────────────────── */
+.badges-row {
+  display:   flex;
+  gap:       6px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size:     11px;
+  font-weight:   500;
+  padding:       2px 8px;
+  border-radius: 20px;
+}
+
+.badge-repo {
+  background: rgba(88, 166, 255, 0.15);
+  color:      var(--blue);
+  border:     1px solid rgba(88, 166, 255, 0.3);
+}
+
+.badge-branch {
+  background: rgba(188, 140, 255, 0.15);
+  color:      var(--purple);
+  border:     1px solid rgba(188, 140, 255, 0.3);
+}
+
+/* ── Local Folder Section ──────────────────────────────────── */
+.folder-display-box {
+  background:    var(--bg-input);
+  border:        1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding:       8px 10px;
+}
+
+.folder-title {
+  font-size:     13px;
+  font-weight:   600;
+  color:         var(--text-main);
+  margin-bottom: 2px;
+}
+
+.folder-path {
+  font-size:     11px;
+  font-family:   monospace;
+  color:         var(--text-dim);
+  overflow:      hidden;
+  text-overflow: ellipsis;
+  white-space:   nowrap;
+}
+
+.recent-folders-row {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+}
+
+.recent-label {
+  font-size: 11px;
+  color:     var(--text-muted);
+}
+
+.git-indicator {
+  font-size:     11.5px;
+  padding:       5px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.git-indicator.ok {
+  background: rgba(63, 185, 80, 0.12);
+  color:      var(--green);
+  border:     1px solid rgba(63, 185, 80, 0.3);
+}
+
+.git-indicator.warn {
+  background: rgba(210, 153, 34, 0.12);
+  color:      #d29922;
+  border:     1px solid rgba(210, 153, 34, 0.3);
+}
+
+/* ── 5. File Selection Checklist ───────────────────────────── */
+.files-title-wrap {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+}
+
+.selected-pill {
+  font-size:        11px;
+  font-weight:      600;
+  padding:          2px 8px;
+  border-radius:    10px;
+  background:       rgba(88, 166, 255, 0.15);
+  color:            var(--blue);
+  border:           1px solid rgba(88, 166, 255, 0.3);
+  transition:       all 0.2s;
+}
+
+.files-actions {
+  display: flex;
+  gap:     6px;
+}
+
+.file-list-container {
+  max-height:    180px;
+  overflow-y:    auto;
+  border:        1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background:    var(--bg-input);
+}
+
+.file-list-container::-webkit-scrollbar {
+  width: 4px;
+}
+.file-list-container::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+
+.file-row {
+  display:       flex;
+  align-items:   center;
+  gap:           10px;
+  padding:       6px 10px;
+  border-bottom: 1px solid var(--border-muted);
+  cursor:        pointer;
+  transition:    background 0.12s;
+}
+
+.file-row:last-child {
+  border-bottom: none;
+}
+
+.file-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.file-row.checked {
+  background: rgba(88, 166, 255, 0.08);
+}
+
+.file-checkbox {
+  width:        15px;
+  height:       15px;
+  accent-color: var(--blue);
+  cursor:       pointer;
+}
+
+.file-name-text {
+  font-size:     12px;
+  font-family:   monospace;
+  flex:          1;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+  white-space:   nowrap;
+  color:         var(--text-main);
+}
+
+.file-name-text .ext-cpp {
+  color:       var(--blue);
+  font-weight: 600;
+}
+
+.file-size-text {
+  font-size: 10.5px;
+  color:     var(--text-muted);
+}
+
+.empty-state {
+  padding:    20px;
+  text-align: center;
+  font-size:  12px;
+  color:      var(--text-muted);
+}
+
+/* ── 6. Push Action Section ────────────────────────────────── */
+.push-progress-box {
+  background:    #05080c;
+  border:        1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding:       8px 10px;
+}
+
+.progress-terminal {
+  font-family: monospace;
+  font-size:   11px;
+  color:       var(--text-dim);
+  max-height:  80px;
+  overflow-y:  auto;
+  line-height: 1.6;
+}
+
+.term-line {
+  display: block;
+}
+.term-line.ok {
+  color: var(--green);
+}
+.term-line.err {
+  color: var(--red);
+}
+
+.btn-push {
+  width:           100%;
+  padding:         14px 18px;
+  background:      #238636;
+  border:          1px solid rgba(240, 246, 252, 0.15);
+  border-radius:   var(--radius-sm);
+  color:           #ffffff;
+  font-size:       14.5px;
+  font-weight:     800;
+  letter-spacing:  0.04em;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  gap:             8px;
+  cursor:          pointer;
+  transition:      background 0.15s, transform 0.1s, box-shadow 0.15s;
+  box-shadow:      0 2px 10px rgba(35, 134, 54, 0.35);
+}
+
+.btn-push:hover:not(:disabled) {
+  background: #2ea043;
+  transform:  translateY(-1px);
+  box-shadow: 0 4px 14px rgba(46, 160, 67, 0.5);
+}
+
+.btn-push:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-push:disabled {
+  opacity:    0.45;
+  cursor:     not-allowed;
+  box-shadow: none;
+}
+
+.btn-push.pushing {
+  background: #1b6329;
+  cursor:     wait;
+}
+
+.feedback-banner {
+  font-size:     12.5px;
+  padding:       8px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.feedback-banner.success {
+  background: rgba(63, 185, 80, 0.15);
+  color:      var(--green);
+  border:     1px solid rgba(63, 185, 80, 0.4);
+}
+
+.feedback-banner.error {
+  background: rgba(248, 81, 73, 0.15);
+  color:      var(--red);
+  border:     1px solid rgba(248, 81, 73, 0.4);
+}
+
+/* ── 7. Settings & Startup Toggle ──────────────────────────── */
+.setting-item {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  gap:             14px;
+  padding:         4px 0;
+}
+
+.setting-text {
+  display:        flex;
+  flex-direction: column;
+  gap:            3px;
+  flex:           1;
+}
+
+.setting-title {
+  font-size:   13px;
+  font-weight: 600;
+  color:       var(--text-main);
+}
+
+.setting-subtitle {
+  font-size:   11.5px;
+  color:       var(--text-dim);
+  line-height: 1.4;
+}
+
+.settings-footer {
+  padding-top: 8px;
+  border-top:  1px solid var(--border-muted);
+}
+
+.setting-hint {
+  font-size:  11px;
+  color:      var(--text-muted);
+  font-style: italic;
+  display:    block;
+  line-height: 1.5;
+}
+
+/* iOS / Windows 11 style Toggle Switch */
+.toggle-switch {
+  position:    relative;
+  display:     inline-block;
+  width:       44px;
+  height:      24px;
+  flex-shrink: 0;
+  cursor:      pointer;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width:   0;
+  height:  0;
+}
+
+.toggle-slider {
+  position:         absolute;
+  cursor:           pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--bg-input);
+  border:           1px solid var(--border);
+  transition:       0.2s;
+  border-radius:    24px;
+}
+
+.toggle-slider:before {
+  position:         absolute;
+  content:          "";
+  height:           16px;
+  width:            16px;
+  left:             3px;
+  bottom:           3px;
+  background-color: var(--text-dim);
+  transition:       0.2s;
+  border-radius:    50%;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background-color: rgba(63, 185, 80, 0.25);
+  border-color:     var(--green);
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+  transform:        translateX(20px);
+  background-color: var(--green);
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  font-family:     inherit;
+  cursor:          pointer;
+  border-radius:   var(--radius-sm);
+  border:          1px solid transparent;
+  transition:      background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn-primary {
+  background:  var(--blue);
+  color:       #0d1117;
+  font-weight: 600;
+  padding:     7px 14px;
+  font-size:   12.5px;
+}
+.btn-primary:hover {
+  background: var(--blue-hover);
+}
+
+.btn-secondary {
+  background:   var(--bg-hover);
+  border-color: var(--border);
+  color:        var(--text-main);
+  padding:      6px 12px;
+  font-size:    12px;
+}
+.btn-secondary:hover {
+  background: #2a313c;
+}
+
+.btn-sm {
+  padding:   5px 10px;
+  font-size: 11.5px;
+}
+
+.btn-ghost-sm {
+  background:   transparent;
+  border-color: var(--border);
+  color:        var(--text-dim);
+  padding:      3px 8px;
+  font-size:    11px;
+}
+.btn-ghost-sm:hover {
+  color:        var(--text-main);
+  border-color: var(--text-dim);
+}
+
+.btn-danger-sm {
+  background:   transparent;
+  border-color: rgba(248, 81, 73, 0.4);
+  color:        var(--red);
+  padding:      4px 10px;
+  font-size:    11.5px;
+}
+.btn-danger-sm:hover {
+  background: rgba(248, 81, 73, 0.12);
+}
+
+.btn-link {
+  background: transparent;
+  border:     none;
+  color:      var(--blue);
+  font-size:  11.5px;
+  padding:    0;
+}
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+.btn-icon {
+  background:  transparent;
+  border:      none;
+  color:       var(--text-dim);
+  padding:     4px;
+  cursor:      pointer;
+}
+.btn-icon:hover {
+  color: var(--green);
+}
+
+/* ── Utility ───────────────────────────────────────────────── */
+.hidden {
+  display: none !important;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}

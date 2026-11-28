@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<!--
+  RENDERER/DASHBOARD.HTML — Expanded Dashboard
+  ============================================================
+  Comprehensive DSA Push Manager control center.
+  Sections:
+    1. Custom Header & Minimize/Close
+    2. GitHub Questions Pushed Counter (Prominent display)
+    3. GitHub Account (connect, profile, disconnect)
+    4. Target Repository Selection (dropdown + memory)
+    5. Local Folder Selection (Browse + Recent folders dropdown)
+    6. File Checklist (Individual checkboxes, Select All, Deselect All, Count)
+    7. Commit & Push (Message input, upward arrow push button, real-time log)
+    8. Settings & Windows Startup (Automatic launch toggle)
+  ============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' https: data:" />
+  <title>GitHub Push Manager</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       TITLE BAR (Draggable)
+  ═══════════════════════════════════════════════════════ -->
+  <header class="title-bar" id="title-bar">
+    <div class="title-bar-left">
+      <svg class="title-icon" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57
+                 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695
+                 -.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99
+                 .105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225
+                 -.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405
+                 c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225
+                 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3
+                 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+      </svg>
+      <span class="title-text">GitHub Push Manager</span>
+    </div>
+    <div class="title-bar-right">
+      <button class="title-btn" id="btn-minimize" title="Minimize to floating sidebar & tray">
+        <svg viewBox="0 0 12 12" width="11" height="11">
+          <rect y="5.5" width="12" height="1.6" rx="0.8" fill="currentColor"/>
+        </svg>
+      </button>
+      <button class="title-btn close-btn" id="btn-close" title="Close dashboard (keeps sidebar active)">
+        <svg viewBox="0 0 12 12" width="11" height="11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="2" y1="2" x2="10" y2="10"/>
+          <line x1="10" y1="2" x2="2" y2="10"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN SCROLLABLE CONTENT
+  ═══════════════════════════════════════════════════════ -->
+  <main class="content">
+
+    <!-- ─────────────────────────────────────────────────────
+         1. GITHUB QUESTIONS COUNTER (Prominently displayed)
+    ───────────────────────────────────────────────────────── -->
+    <section class="card counter-card" id="section-counter">
+      <div class="counter-header">
+        <span class="counter-heading">GITHUB QUESTIONS PUSHED</span>
+        <button class="btn btn-icon" id="btn-refresh-count" title="Refresh count from GitHub">
+          <svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14">
+            <path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="counter-body">
+        <span class="big-number" id="big-count">—</span>
+      </div>
+      <div class="counter-sub" id="counter-repo-sub">Select a repository below</div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         2. GITHUB ACCOUNT SECTION
+    ───────────────────────────────────────────────────────── -->
+    <section class="card" id="section-auth">
+      <div class="card-header">
+        <span class="card-title">GitHub Account</span>
+      </div>
+
+      <!-- Disconnected State -->
+      <div id="auth-disconnected" class="auth-panel">
+        <p class="auth-desc">
+          Connect your GitHub account using a Personal Access Token. Credentials are encrypted and saved securely in Windows Credential Vault.
+        </p>
+        <div class="input-group">
+          <input
+            type="password"
+            id="token-input"
+            class="input"
+            placeholder="GitHub Access Token (ghp_...)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="btn btn-primary" id="btn-connect">Connect</button>
+        </div>
+        <div class="auth-actions">
+          <button class="btn btn-link" id="btn-create-token">Generate Token on GitHub ↗</button>
+          <span class="auth-scopes-hint">Required: <code>repo</code></span>
+        </div>
+      </div>
+
+      <!-- Connected State -->
+      <div id="auth-connected" class="auth-panel hidden">
+        <div class="user-row">
+          <img id="user-avatar" class="avatar" src="" alt="Avatar" width="38" height="38" />
+          <div class="user-meta">
+            <span id="user-name" class="user-display-name">—</span>
+            <span id="user-login" class="user-username">—</span>
+          </div>
+          <button class="btn btn-danger-sm" id="btn-disconnect" title="Disconnect GitHub account">Disconnect</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         3. TARGET REPOSITORY SELECTION
+    ───────────────────────────────────────────────────────── -->
+    <section class="card" id="section-repo">
+      <div class="card-header">
+        <span class="card-title">Target Repository</span>
+      </div>
+      <div class="form-group">
+        <select class="input select" id="repo-select">
+          <option value="">— Select GitHub Repository —</option>
+        </select>
+      </div>
+      <div id="repo-badges" class="badges-row hidden">
+        <span id="badge-repo-name" class="badge badge-repo"></span>
+        <span id="badge-branch" class="badge badge-branch"></span>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         4. LOCAL FOLDER SELECTION
+    ───────────────────────────────────────────────────────── -->
+    <section class="card" id="section-folder">
+      <div class="card-header">
+        <span class="card-title">Local Folder</span>
+        <button class="btn btn-secondary btn-sm" id="btn-select-folder">Select Folder…</button>
+      </div>
+
+      <div class="folder-display-box">
+        <div class="folder-title" id="folder-name-display">No folder selected</div>
+        <div class="folder-path" id="folder-path-display">Click "Select Folder" to choose your DSA solutions directory</div>
+      </div>
+
+      <!-- Recent Folders Quick Switcher -->
+      <div id="recent-folders-row" class="recent-folders-row hidden">
+        <span class="recent-label">Recent:</span>
+        <select class="input select select-sm" id="recent-folders-select">
+          <option value="">Switch to recent folder…</option>
+        </select>
+      </div>
+
+      <div id="git-indicator" class="git-indicator hidden"></div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         5. FILE SELECTION (CHECKLIST)
+    ───────────────────────────────────────────────────────── -->
+    <section class="card" id="section-files">
+      <div class="card-header space-between">
+        <div class="files-title-wrap">
+          <span class="card-title">Select Files to Push</span>
+          <span class="selected-pill" id="selected-pill">0 files</span>
+        </div>
+        <div class="files-actions">
+          <button class="btn btn-ghost-sm" id="btn-select-all">Select All</button>
+          <button class="btn btn-ghost-sm" id="btn-deselect-all">Deselect All</button>
+        </div>
+      </div>
+
+      <div class="file-list-container" id="file-list-container">
+        <div class="empty-state" id="empty-state">Select a local folder to list code solutions</div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         6. COMMIT MESSAGE & PUSH BUTTON
+    ───────────────────────────────────────────────────────── -->
+    <section class="card" id="section-push">
+      <div class="card-header">
+        <span class="card-title">Commit &amp; Push</span>
+      </div>
+
+      <div class="form-group">
+        <input
+          type="text"
+          id="commit-message-input"
+          class="input"
+          placeholder="Commit message (optional — auto-generated if empty)"
+          maxlength="200"
+        />
+      </div>
+
+      <!-- Push Progress Terminal -->
+      <div id="push-progress-box" class="push-progress-box hidden">
+        <div class="progress-terminal" id="progress-terminal"></div>
+      </div>
+
+      <!-- Prominent One-Click Push Button -->
+      <button class="btn btn-push" id="btn-push-action" disabled>
+        <span id="btn-push-text">PUSH TO GITHUB ↑</span>
+      </button>
+
+      <!-- Feedback banner -->
+      <div id="feedback-banner" class="feedback-banner hidden"></div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
+         7. SETTINGS & WINDOWS STARTUP
+    ───────────────────────────────────────────────────────── -->
+    <section class="card" id="section-settings">
+      <div class="card-header">
+        <span class="card-title">Settings &amp; Windows Startup</span>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-text">
+          <span class="setting-title">Launch at Windows Startup</span>
+          <span class="setting-subtitle">Automatically start floating sidebar whenever you switch on or restart your laptop</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggle-startup" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="settings-footer">
+        <span class="setting-hint">Closing the window keeps the floating sidebar and tray active. To exit completely, use the system tray menu.</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
