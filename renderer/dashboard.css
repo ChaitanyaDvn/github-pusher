@@ -730,6 +730,155 @@ html, body {
   color: var(--green);
 }
 
+/* ── DSA Streak & Daily Tracker ────────────────────────────── */
+.tracker-actions {
+  display: flex;
+  gap:     6px;
+}
+
+.tracker-quota-row {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  margin-bottom:   6px;
+}
+
+.tracker-quota-label {
+  font-size:   12px;
+  font-weight: 600;
+  color:       var(--text-main);
+}
+
+.tracker-quota-badge {
+  font-size:     10.5px;
+  font-weight:   600;
+  padding:       2px 8px;
+  border-radius: 999px;
+  background:    rgba(139, 148, 158, 0.15);
+  color:         var(--text-dim);
+}
+.tracker-quota-badge.ok {
+  background: rgba(63, 185, 80, 0.15);
+  color:      var(--green);
+}
+.tracker-quota-badge.limit {
+  background: rgba(210, 153, 34, 0.18);
+  color:      #d29922;
+}
+
+.tracker-progress-track {
+  height:        6px;
+  background:    var(--bg-input);
+  border-radius: 999px;
+  overflow:      hidden;
+  border:        1px solid var(--border-muted);
+  margin-bottom: 10px;
+}
+
+.tracker-progress-fill {
+  height:        100%;
+  background:    var(--green);
+  border-radius: 999px;
+  transition:    width 0.25s ease;
+}
+
+.tracker-stats-grid {
+  display:               grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:                   6px;
+  margin-bottom:         10px;
+}
+
+.tracker-stat {
+  background:    var(--bg-input);
+  border:        1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  padding:       6px 4px;
+  text-align:    center;
+  display:       flex;
+  flex-direction:column;
+  gap:           2px;
+}
+
+.tracker-stat-val {
+  font-size:   14px;
+  font-weight: 700;
+  color:       var(--text-main);
+}
+.tracker-stat-val.stat-missed {
+  color: var(--red);
+}
+
+.tracker-stat-lbl {
+  font-size:      10px;
+  color:          var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tracker-timeline {
+  max-height:     140px;
+  overflow-y:     auto;
+  display:        flex;
+  flex-direction: column;
+  gap:            4px;
+}
+.tracker-timeline.expanded {
+  max-height: 280px;
+}
+
+.tracker-timeline::-webkit-scrollbar {
+  width: 4px;
+}
+.tracker-timeline::-webkit-scrollbar-thumb {
+  background:    var(--border);
+  border-radius: 4px;
+}
+
+.tracker-day-row {
+  display:         flex;
+  align-items:     flex-start;
+  justify-content: space-between;
+  gap:             8px;
+  padding:         5px 8px;
+  border-radius:   var(--radius-sm);
+  background:      var(--bg-input);
+  border:          1px solid var(--border-muted);
+  font-size:       11px;
+}
+
+.tracker-day-date {
+  font-family: monospace;
+  color:       var(--text-dim);
+  white-space: nowrap;
+}
+
+.tracker-day-files {
+  flex:          1;
+  color:         var(--text-main);
+  overflow:      hidden;
+  text-overflow: ellipsis;
+  white-space:   nowrap;
+}
+.tracker-day-files.missed {
+  color: var(--red);
+}
+.tracker-day-files.pending {
+  color: var(--text-muted);
+}
+
+.tracker-day-count {
+  font-weight: 600;
+  white-space: nowrap;
+  color:       var(--green);
+}
+.tracker-day-count.missed {
+  color: var(--red);
+}
+.tracker-day-count.pending {
+  color: var(--text-dim);
+}
+
 /* ── Utility ───────────────────────────────────────────────── */
 .hidden {
   display: none !important;

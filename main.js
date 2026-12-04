@@ -51,8 +51,8 @@ if (!gotSingleLock) {
 }
 
 // Backend services
-let AuthManager, GitHubAPI, GitOps, AppStore, StartupManager;
-let store, startupManager;
+let AuthManager, GitHubAPI, GitOps, AppStore, StartupManager, TrackerManager;
+let store, startupManager, trackerManager;
 
 // Global window and tray references
 let sidebarWindow   = null;
@@ -688,10 +688,47 @@ ipcMain.handle('git:push', async (_, opts) => {
       }
     };
 
-    return await GitOps.pushFiles({ ...opts, token, onProgress });
+    const result = await GitOps.pushFiles({ ...opts, token, onProgress });
+    if (result && result.success && trackerManager) {
+      const repoName = opts.repo ? `${opts.owner}/${opts.repo}` : '';
+      const updatedState = trackerManager.recordPush({
+        files:    opts.files || [],
+        repoName,
+        repoPath: opts.repoPath || '',
+      });
+      broadcastTrackerUpdated(updatedState);
+    }
+    return result;
   } catch (err) {
     return { success: false, error: err.message };
   }
+});
+
+// ============================================================
+// IPC HANDLERS — DSA & GitHub Push Tracker
+// ============================================================
+function broadcastTrackerUpdated(state) {
+  const payload = state || (trackerManager ? trackerManager.getTrackerState() : null);
+  if (!payload) return;
+  if (dashboardWindow && !dashboardWindow.isDestroyed()) {
+    dashboardWindow.webContents.send('tracker:updated', payload);
+  }
+  if (sidebarWindow && !sidebarWindow.isDestroyed()) {
+    sidebarWindow.webContents.send('tracker:updated', payload);
+  }
+}
+
+ipcMain.handle('tracker:get', () => {
+  return trackerManager ? trackerManager.getTrackerState() : null;
+});
+
+ipcMain.handle('tracker:sync-git', async (_, repoPath, repoName) => {
+  if (!trackerManager) return { success: false, error: 'Tracker not initialized' };
+  const result = await trackerManager.syncFromGit(repoPath, repoName);
+  if (result && result.success) {
+    broadcastTrackerUpdated(result.state);
+  }
+  return result;
 });
 
 // ============================================================
@@ -718,9 +755,11 @@ app.whenReady().then(() => {
   GitOps         = require('./src/git-ops');
   AppStore       = require('./src/app-store');
   StartupManager = require('./src/startup-manager');
+  TrackerManager = require('./src/tracker-manager');
 
   store          = new AppStore();
   startupManager = new StartupManager(store);
+  trackerManager = new TrackerManager(store);
 
   // Enable automatic startup by default on setup/first-run
   startupManager.initializeDefault();

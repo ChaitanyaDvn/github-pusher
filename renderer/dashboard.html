@@ -80,6 +80,48 @@
     </section>
 
     <!-- ─────────────────────────────────────────────────────
+         1B. DSA STREAK & DAILY TRACKER
+    ───────────────────────────────────────────────────────── -->
+    <section class="card tracker-card" id="section-tracker">
+      <div class="card-header space-between">
+        <span class="card-title">Daily DSA Tracker</span>
+        <div class="tracker-actions">
+          <button class="btn btn-ghost-sm" id="btn-sync-tracker" title="Sync commit history from local Git repo">Sync Git</button>
+          <button class="btn btn-ghost-sm" id="btn-toggle-history">Show All</button>
+        </div>
+      </div>
+
+      <div class="tracker-quota-row">
+        <span class="tracker-quota-label" id="tracker-today-label">Today: 0 / 2</span>
+        <span class="tracker-quota-badge" id="tracker-quota-badge">Pending</span>
+      </div>
+      <div class="tracker-progress-track">
+        <div class="tracker-progress-fill" id="tracker-progress-fill" style="width: 0%"></div>
+      </div>
+
+      <div class="tracker-stats-grid">
+        <div class="tracker-stat">
+          <span class="tracker-stat-val" id="stat-streak">0d</span>
+          <span class="tracker-stat-lbl">Streak</span>
+        </div>
+        <div class="tracker-stat">
+          <span class="tracker-stat-val" id="stat-pushed">0</span>
+          <span class="tracker-stat-lbl">Days Pushed</span>
+        </div>
+        <div class="tracker-stat">
+          <span class="tracker-stat-val stat-missed" id="stat-missed">0</span>
+          <span class="tracker-stat-lbl">Missed</span>
+        </div>
+        <div class="tracker-stat">
+          <span class="tracker-stat-val" id="stat-total-dsa">0</span>
+          <span class="tracker-stat-lbl">Tracked Files</span>
+        </div>
+      </div>
+
+      <div class="tracker-timeline" id="tracker-timeline"></div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────
          2. GITHUB ACCOUNT SECTION
     ───────────────────────────────────────────────────────── -->
     <section class="card" id="section-auth">

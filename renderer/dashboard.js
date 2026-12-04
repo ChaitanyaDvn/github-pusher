@@ -58,12 +58,26 @@ const feedbackBanner      = document.getElementById('feedback-banner');
 // Settings & Startup
 const toggleStartup       = document.getElementById('toggle-startup');
 
+// Tracker
+const btnSyncTracker      = document.getElementById('btn-sync-tracker');
+const btnToggleHistory    = document.getElementById('btn-toggle-history');
+const trackerTodayLabel   = document.getElementById('tracker-today-label');
+const trackerQuotaBadge   = document.getElementById('tracker-quota-badge');
+const trackerProgressFill = document.getElementById('tracker-progress-fill');
+const statStreak          = document.getElementById('stat-streak');
+const statPushed          = document.getElementById('stat-pushed');
+const statMissed          = document.getElementById('stat-missed');
+const statTotalDsa        = document.getElementById('stat-total-dsa');
+const trackerTimeline     = document.getElementById('tracker-timeline');
+
 // ── State ─────────────────────────────────────────────────────
 let currentUser     = null;
 let selectedRepo    = null;
 let currentFolder   = '';
 let allFiles        = [];
 let selectedFiles   = new Set();
+let trackerState    = null;
+let showFullHistory = false;
 
 // ============================================================
 // INITIALIZATION
@@ -109,6 +123,9 @@ async function init() {
   if (startupSetting) {
     toggleStartup.checked = startupSetting.enabled;
   }
+
+  // Load DSA & Push Tracker
+  await refreshTracker();
 }
 
 // ============================================================
@@ -626,6 +643,128 @@ window.api.onFocusSection((sectionId) => {
 // Listen for global counter refresh requests
 window.api.onRefreshCountRequested(() => {
   refreshCounter();
+});
+
+// ============================================================
+// DSA STREAK & DAILY TRACKER
+// ============================================================
+async function refreshTracker() {
+  try {
+    const state = await window.api.getTracker();
+    if (state) {
+      renderTracker(state);
+    }
+  } catch (err) {
+    console.error('[Dashboard] Tracker load failed:', err);
+  }
+}
+
+function renderTracker(state) {
+  if (!state || !state.summary) return;
+  trackerState = state;
+  const s = state.summary;
+
+  const limit = s.dailyLimit || 2;
+  const todayCount = s.todayDsaCount || 0;
+  const pct = Math.min(100, Math.round((todayCount / limit) * 100));
+
+  trackerTodayLabel.textContent = `Today (${s.todayKey}): ${todayCount} / ${limit} DSA`;
+  trackerProgressFill.style.width = `${pct}%`;
+
+  trackerQuotaBadge.className = 'tracker-quota-badge';
+  if (todayCount >= limit) {
+    trackerQuotaBadge.textContent = 'Daily Limit Reached';
+    trackerQuotaBadge.classList.add('limit');
+  } else if (todayCount > 0 || s.todayProjectCount > 0) {
+    trackerQuotaBadge.textContent = `${limit - todayCount} slot left`;
+    trackerQuotaBadge.classList.add('ok');
+  } else {
+    trackerQuotaBadge.textContent = 'Pending';
+  }
+
+  statStreak.textContent   = `${s.currentStreak}d`;
+  statPushed.textContent   = String(s.daysPushed);
+  statMissed.textContent   = String(s.missedDaysCount);
+  statTotalDsa.textContent = String(s.totalDsaFiles);
+
+  const items = showFullHistory ? state.timeline : state.timeline.slice(0, 7);
+  trackerTimeline.className = showFullHistory ? 'tracker-timeline expanded' : 'tracker-timeline';
+  trackerTimeline.innerHTML = '';
+
+  for (const day of items) {
+    const row = document.createElement('div');
+    row.className = 'tracker-day-row';
+
+    const dateEl = document.createElement('span');
+    dateEl.className = 'tracker-day-date';
+    dateEl.textContent = day.date;
+
+    const filesEl = document.createElement('span');
+    const countEl = document.createElement('span');
+
+    if (day.status === 'pushed') {
+      const combined = [...(day.dsaFiles || []), ...(day.projectPushes || [])];
+      filesEl.className = 'tracker-day-files';
+      filesEl.textContent = combined.join(', ') || 'Pushed';
+      filesEl.title = combined.join('\n');
+
+      countEl.className = 'tracker-day-count';
+      const totalDay = day.dsaCount + day.projectCount;
+      countEl.textContent = `✓ ${totalDay}`;
+    } else if (day.status === 'missed') {
+      filesEl.className = 'tracker-day-files missed';
+      filesEl.textContent = 'Missed';
+
+      countEl.className = 'tracker-day-count missed';
+      countEl.textContent = '✗ 0';
+    } else {
+      filesEl.className = 'tracker-day-files pending';
+      filesEl.textContent = 'Pending today';
+
+      countEl.className = 'tracker-day-count pending';
+      countEl.textContent = '⏳ 0';
+    }
+
+    row.appendChild(dateEl);
+    row.appendChild(filesEl);
+    row.appendChild(countEl);
+    trackerTimeline.appendChild(row);
+  }
+}
+
+btnToggleHistory.addEventListener('click', () => {
+  showFullHistory = !showFullHistory;
+  btnToggleHistory.textContent = showFullHistory ? 'Show Recent' : 'Show All';
+  if (trackerState) renderTracker(trackerState);
+});
+
+btnSyncTracker.addEventListener('click', async () => {
+  if (!currentFolder) {
+    showFeedback('Select a local folder first to sync Git history.', 'error');
+    return;
+  }
+  btnSyncTracker.disabled = true;
+  btnSyncTracker.textContent = 'Syncing…';
+  const repoName = selectedRepo ? selectedRepo.fullName : '';
+  const res = await window.api.syncTrackerFromGit(currentFolder, repoName);
+  btnSyncTracker.disabled = false;
+  btnSyncTracker.textContent = 'Sync Git';
+
+  if (res && res.success) {
+    renderTracker(res.state);
+    showFeedback(
+      res.addedCount > 0
+        ? `✓ Synced ${res.addedCount} item(s) from Git commit history.`
+        : '✓ Tracker is already up to date with Git history.',
+      'success'
+    );
+  } else {
+    showFeedback(`Sync failed: ${res ? res.error : 'Unknown error'}`, 'error');
+  }
+});
+
+window.api.onTrackerUpdated((state) => {
+  renderTracker(state);
 });
 
 // ── Helpers ──────────────────────────────────────────────────

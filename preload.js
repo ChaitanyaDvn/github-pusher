@@ -43,6 +43,10 @@ contextBridge.exposeInMainWorld('api', {
   checkRepo:              (repoPath)        => ipcRenderer.invoke('git:check', repoPath),
   pushFiles:              (opts)            => ipcRenderer.invoke('git:push', opts),
 
+  // ── DSA & Push Tracker ────────────────────────────────────
+  getTracker:             ()                => ipcRenderer.invoke('tracker:get'),
+  syncTrackerFromGit:     (repoPath, repo)  => ipcRenderer.invoke('tracker:sync-git', repoPath, repo),
+
   // ── Persistent Settings ───────────────────────────────────
   storeGet:               (key, def)        => ipcRenderer.invoke('store:get', key, def),
   storeSet:               (key, value)      => ipcRenderer.invoke('store:set', key, value),
@@ -71,6 +75,10 @@ contextBridge.exposeInMainWorld('api', {
 
   onRefreshCountRequested: (callback) => {
     ipcRenderer.on('app:refresh-count', () => callback());
+  },
+
+  onTrackerUpdated: (callback) => {
+    ipcRenderer.on('tracker:updated', (_, state) => callback(state));
   },
 
   removeAllListeners: (channel) => {

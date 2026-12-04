@@ -28,6 +28,7 @@ const quickPanel      = document.getElementById('quick-panel');
 const btnCloseQuick   = document.getElementById('btn-close-quick');
 const qpRepoName      = document.getElementById('qp-repo-name');
 const qpCountNumber   = document.getElementById('qp-count-number');
+const qpTrackerPill   = document.getElementById('qp-tracker-pill');
 const qpFolderName    = document.getElementById('qp-folder-name');
 const qpBtnPush       = document.getElementById('qp-btn-push');
 const qpBtnDashboard  = document.getElementById('qp-btn-dashboard');
@@ -88,6 +89,7 @@ async function loadStateAndCount() {
 
   // Update quick panel metadata
   updateQuickPanelMeta();
+  await refreshTrackerPill();
 
   // Fetch count
   if (selectedRepo && selectedRepo.owner && selectedRepo.name) {
@@ -289,6 +291,23 @@ window.api.onDashboardClosed(async () => {
 
 window.api.onRefreshCountRequested(async () => {
   await loadStateAndCount();
+});
+
+async function refreshTrackerPill() {
+  try {
+    const state = await window.api.getTracker();
+    updateTrackerPill(state);
+  } catch (_) {}
+}
+
+function updateTrackerPill(state) {
+  if (!qpTrackerPill || !state || !state.summary) return;
+  const s = state.summary;
+  qpTrackerPill.textContent = `Today: ${s.todayDsaCount}/${s.dailyLimit} • Streak: ${s.currentStreak}d`;
+}
+
+window.api.onTrackerUpdated((state) => {
+  updateTrackerPill(state);
 });
 
 // Start
